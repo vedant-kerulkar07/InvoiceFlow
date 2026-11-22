@@ -1,7 +1,9 @@
+
 import { Outlet } from "react-router-dom";
 
 import Topbar from "../common/Topbar";
 import Footer from "../common/Footer";
+import InvoiceAssistant from "../ai/InvoiceAssistant";
 
 const MainLayout = () => {
   return (
@@ -13,6 +15,9 @@ const MainLayout = () => {
       </main>
 
       <Footer />
+
+      {/* Floating AI assistant across dashboard pages */}
+      <InvoiceAssistant />
     </div>
   );
 };
