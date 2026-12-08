@@ -237,12 +237,12 @@ const Login = () => {
                       Password
                     </label>
 
-                    <button
-                      type="button"
-                      className="rounded text-xs font-medium text-violet-700 transition-colors hover:text-violet-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
+                    <Link
+                      to="/forgot-password"
+                      className="rounded text-xs font-medium text-violet-700 transition-colors hover:text-violet-800 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
                     >
                       Forgot password?
-                    </button>
+                    </Link>
                   </div>
 
                   <input
