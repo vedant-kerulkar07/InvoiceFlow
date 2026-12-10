@@ -103,7 +103,7 @@ const Register = () => {
       await registerUser(formData);
 
       // After successful registration
-      navigate("/login");
+      navigate("/");
     } catch (error) {
       setError(error.message);
     } finally {
