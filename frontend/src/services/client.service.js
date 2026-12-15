@@ -1,12 +1,10 @@
-const API_URL = "http://localhost:5000/api";
+import { API_URL } from "@/config/api";
 
 // Create client
 export const createClient = async (clientData) => {
   const response = await fetch(`${API_URL}/clients`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     credentials: "include",
     body: JSON.stringify(clientData),
   });
@@ -60,9 +58,7 @@ export const getClientById = async (id) => {
 export const updateClient = async (id, clientData) => {
   const response = await fetch(`${API_URL}/clients/${id}`, {
     method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     credentials: "include",
     body: JSON.stringify(clientData),
   });
