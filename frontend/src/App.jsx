@@ -27,12 +27,13 @@ import InvoiceExport from "./pages/invoices/InvoiceExport";
 // Layout & Authentication
 import MainLayout from "./components/layout/MainLayout";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
+import ForgotPassword from "./pages/auth/ForgotPassword";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
- 
+
 
         {/* Redirect root to login */}
         {/* <Route
@@ -49,6 +50,11 @@ function App() {
         <Route
           path="/register"
           element={<Register />}
+        />
+
+        <Route
+          path="/forgot-password"
+          element={<ForgotPassword />}
         />
 
         <Route element={<ProtectedRoute />}>

@@ -1,12 +1,10 @@
-const API_URL = "http://localhost:5000/api";
+import { API_URL } from "@/config/api";
 
 // Create invoice
 export const createInvoice = async (invoiceData) => {
   const response = await fetch(`${API_URL}/invoices`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     credentials: "include",
     body: JSON.stringify(invoiceData),
   });
@@ -30,25 +28,11 @@ export const getInvoices = async ({
 } = {}) => {
   const params = new URLSearchParams();
 
-  if (search.trim()) {
-    params.append("search", search.trim());
-  }
-
-  if (client) {
-    params.append("client", client);
-  }
-
-  if (status) {
-    params.append("status", status);
-  }
-
-  if (fromDate) {
-    params.append("fromDate", fromDate);
-  }
-
-  if (toDate) {
-    params.append("toDate", toDate);
-  }
+  if (search.trim()) params.append("search", search.trim());
+  if (client) params.append("client", client);
+  if (status) params.append("status", status);
+  if (fromDate) params.append("fromDate", fromDate);
+  if (toDate) params.append("toDate", toDate);
 
   const queryString = params.toString();
 
@@ -89,9 +73,7 @@ export const getInvoiceById = async (id) => {
 export const updateInvoice = async (id, invoiceData) => {
   const response = await fetch(`${API_URL}/invoices/${id}`, {
     method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     credentials: "include",
     body: JSON.stringify(invoiceData),
   });
